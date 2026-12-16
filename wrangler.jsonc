@@ -23,8 +23,8 @@
 		}
 	],
 	"vars": {
-		"DEMO_MODE": "false",
-		"INSTITUTION_DOMAIN": ""
+		"DEMO_MODE": "true",
+		"INSTITUTION_DOMAIN": "demo.invalid"
 	},
 	"ai": {
 		"binding": "AI"
