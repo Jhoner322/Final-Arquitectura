@@ -1,0 +1,14 @@
+stateDiagram-v2
+ [*] --> Solicitada
+ Solicitada --> Aceptada
+ Aceptada --> Retenida
+ Aceptada --> Ejecucion: trueque gratuito
+ Retenida --> Ejecucion
+ Ejecucion --> Pendiente
+ Pendiente --> Completada: confirmación o 48h elegibles
+ Pendiente --> Disputa
+ Ejecucion --> Disputa
+ Disputa --> Completada: resolución conforme
+ Disputa --> Cancelada: reembolso
+ Solicitada --> Cancelada
+ Aceptada --> Cancelada

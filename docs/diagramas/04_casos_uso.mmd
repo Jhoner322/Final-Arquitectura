@@ -1,0 +1,10 @@
+flowchart LR
+ V[Visitante] --> C((Explorar catálogo))
+ E[Estudiante] --> C
+ E --> P((Publicar y negociar))
+ E --> T((Comprar alquilar intercambiar reservar))
+ E --> W((Recargar y retirar))
+ E --> Q((Confirmar y calificar))
+ E --> D((Disputar))
+ A[Administrador] --> D
+ A --> M((Moderar))

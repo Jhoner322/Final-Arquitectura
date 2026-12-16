@@ -1,0 +1,1232 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "UniMarket API",
+    "version": "2.2.0",
+    "description": "Inventario de rutas implementadas; esquemas de cuerpos y respuestas parciales, no contrato validado en ejecución."
+  },
+  "servers": [
+    {
+      "url": "/api"
+    }
+  ],
+  "security": [
+    {
+      "bearerAuth": []
+    }
+  ],
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer"
+      }
+    }
+  },
+  "paths": {
+    "/health": {
+      "get": {
+        "summary": "Salud",
+        "responses": {
+          "200": {
+            "description": "Respuesta exitosa (algunas creaciones devuelven 201)"
+          },
+          "default": {
+            "description": "Error o estado alternativo; consultar implementación"
+          }
+        },
+        "security": [],
+        "parameters": []
+      }
+    },
+    "/auth/register": {
+      "post": {
+        "summary": "Registro",
+        "responses": {
+          "200": {
+            "description": "Respuesta exitosa (algunas creaciones devuelven 201)"
+          },
+          "default": {
+            "description": "Error o estado alternativo; consultar implementación"
+          }
+        },
+        "security": [],
+        "parameters": []
+      }
+    },
+    "/auth/login": {
+      "post": {
+        "summary": "Login",
+        "responses": {
+          "200": {
+            "description": "Respuesta exitosa (algunas creaciones devuelven 201)"
+          },
+          "default": {
+            "description": "Error o estado alternativo; consultar implementación"
+          }
+        },
+        "security": [],
+        "parameters": []
+      }
+    },
+    "/me": {
+      "get": {
+        "summary": "GET /me",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Respuesta exitosa (algunas creaciones devuelven 201)"
+          },
+          "default": {
+            "description": "Error o estado alternativo; consultar implementación"
+          }
+        },
+        "parameters": []
+      },
+      "patch": {
+        "summary": "PATCH /me",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Respuesta exitosa (algunas creaciones devuelven 201)"
+          },
+          "default": {
+            "description": "Error o estado alternativo; consultar implementación"
+          }
+        },
+        "parameters": []
+      }
+    },
+    "/auth/logout": {
+      "post": {
+        "summary": "POST /auth/logout",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Respuesta exitosa (algunas creaciones devuelven 201)"
+          },
+          "default": {
+            "description": "Error o estado alternativo; consultar implementación"
+          }
+        },
+        "parameters": []
+      }
+    },
+    "/public/sellers/{id}": {
+      "get": {
+        "summary": "GET /public/sellers/{id}",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Respuesta exitosa (algunas creaciones devuelven 201)"
+          },
+          "default": {
+            "description": "Error o estado alternativo; consultar implementación"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/listings": {
+      "get": {
+        "summary": "Catálogo",
+        "responses": {
+          "200": {
+            "description": "Respuesta exitosa (algunas creaciones devuelven 201)"
+          },
+          "default": {
+            "description": "Error o estado alternativo; consultar implementación"
+          }
+        },
+        "security": [],
+        "parameters": []
+      },
+      "post": {
+        "summary": "Publicar",
+        "responses": {
+          "200": {
+            "description": "Respuesta exitosa (algunas creaciones devuelven 201)"
+          },
+          "default": {
+            "description": "Error o estado alternativo; consultar implementación"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": []
+      }
+    },
+    "/my-listings": {
+      "get": {
+        "summary": "GET /my-listings",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Respuesta exitosa (algunas creaciones devuelven 201)"
+          },
+          "default": {
+            "description": "Error o estado alternativo; consultar implementación"
+          }
+        },
+        "parameters": []
+      }
+    },
+    "/listings/{id}": {
+      "patch": {
+        "summary": "PATCH /listings/{id}",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Respuesta exitosa (algunas creaciones devuelven 201)"
+          },
+          "default": {
+            "description": "Error o estado alternativo; consultar implementación"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      },
+      "delete": {
+        "summary": "DELETE /listings/{id}",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Respuesta exitosa (algunas creaciones devuelven 201)"
+          },
+          "default": {
+            "description": "Error o estado alternativo; consultar implementación"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/demo/setup-admin": {
+      "post": {
+        "summary": "POST /demo/setup-admin",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Respuesta exitosa (algunas creaciones devuelven 201)"
+          },
+          "default": {
+            "description": "Error o estado alternativo; consultar implementación"
+          }
+        },
+        "parameters": [
+          {
+            "name": "X-Setup-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/admin/users": {
+      "get": {
+        "summary": "GET /admin/users",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Respuesta exitosa (algunas creaciones devuelven 201)"
+          },
+          "default": {
+            "description": "Error o estado alternativo; consultar implementación"
+          }
+        },
+        "parameters": []
+      }
+    },
+    "/admin/users/{id}/verify": {
+      "post": {
+        "summary": "POST /admin/users/{id}/verify",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Respuesta exitosa (algunas creaciones devuelven 201)"
+          },
+          "default": {
+            "description": "Error o estado alternativo; consultar implementación"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/wallet": {
+      "get": {
+        "summary": "Saldo",
+        "responses": {
+          "200": {
+            "description": "Respuesta exitosa (algunas creaciones devuelven 201)"
+          },
+          "default": {
+            "description": "Error o estado alternativo; consultar implementación"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": []
+      }
+    },
+    "/wallet/recharge": {
+      "post": {
+        "summary": "Recarga simulada",
+        "responses": {
+          "200": {
+            "description": "Respuesta exitosa (algunas creaciones devuelven 201)"
+          },
+          "default": {
+            "description": "Error o estado alternativo; consultar implementación"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": []
+      }
+    },
+    "/transactions": {
+      "get": {
+        "summary": "GET /transactions",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Respuesta exitosa (algunas creaciones devuelven 201)"
+          },
+          "default": {
+            "description": "Error o estado alternativo; consultar implementación"
+          }
+        },
+        "parameters": []
+      },
+      "post": {
+        "summary": "Solicitar",
+        "responses": {
+          "200": {
+            "description": "Respuesta exitosa (algunas creaciones devuelven 201)"
+          },
+          "default": {
+            "description": "Error o estado alternativo; consultar implementación"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": []
+      }
+    },
+    "/transactions/{id}/accept": {
+      "post": {
+        "summary": "Aceptar",
+        "responses": {
+          "200": {
+            "description": "Respuesta exitosa (algunas creaciones devuelven 201)"
+          },
+          "default": {
+            "description": "Error o estado alternativo; consultar implementación"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/transactions/{id}/cancel": {
+      "post": {
+        "summary": "POST /transactions/{id}/cancel",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Respuesta exitosa (algunas creaciones devuelven 201)"
+          },
+          "default": {
+            "description": "Error o estado alternativo; consultar implementación"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/transactions/{id}/pay": {
+      "post": {
+        "summary": "POST /transactions/{id}/pay",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Respuesta exitosa",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "ok": {
+                      "type": "boolean"
+                    },
+                    "simulated": {
+                      "type": "boolean"
+                    }
+                  },
+                  "required": []
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error o estado alternativo; consultar implementación"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "method": {
+                    "type": "string",
+                    "enum": [
+                      "Saldo",
+                      "Yape",
+                      "Plin"
+                    ]
+                  }
+                },
+                "required": [
+                  "method"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/transactions/{id}/delivery": {
+      "post": {
+        "summary": "POST /transactions/{id}/delivery",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Respuesta exitosa",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "ok": {
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "ok"
+                  ]
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error o estado alternativo; consultar implementación"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "place": {
+                    "type": "string",
+                    "maxLength": 200
+                  },
+                  "when": {
+                    "type": "string",
+                    "format": "date-time"
+                  }
+                },
+                "required": [
+                  "place",
+                  "when"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/transactions/{id}/delivery/confirm": {
+      "post": {
+        "summary": "POST /transactions/{id}/delivery/confirm",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Respuesta exitosa",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "ok": {
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "ok"
+                  ]
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error o estado alternativo; consultar implementación"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "place": {
+                    "type": "string"
+                  },
+                  "when": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "place",
+                  "when"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/transactions/{id}/code": {
+      "post": {
+        "summary": "POST /transactions/{id}/code",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Respuesta exitosa (algunas creaciones devuelven 201)"
+          },
+          "default": {
+            "description": "Error o estado alternativo; consultar implementación"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/transactions/{id}/confirm": {
+      "post": {
+        "summary": "Confirmar QR/PIN",
+        "responses": {
+          "200": {
+            "description": "Respuesta exitosa (algunas creaciones devuelven 201)"
+          },
+          "default": {
+            "description": "Error o estado alternativo; consultar implementación"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/exchanges": {
+      "post": {
+        "summary": "POST /exchanges",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Respuesta exitosa (algunas creaciones devuelven 201)"
+          },
+          "default": {
+            "description": "Error o estado alternativo; consultar implementación"
+          }
+        },
+        "parameters": []
+      }
+    },
+    "/auth/forgot": {
+      "post": {
+        "summary": "POST /auth/forgot",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Respuesta exitosa (algunas creaciones devuelven 201)"
+          },
+          "default": {
+            "description": "Error o estado alternativo; consultar implementación"
+          }
+        },
+        "parameters": []
+      }
+    },
+    "/admin/reset-code": {
+      "post": {
+        "summary": "POST /admin/reset-code",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Respuesta exitosa (algunas creaciones devuelven 201)"
+          },
+          "default": {
+            "description": "Error o estado alternativo; consultar implementación"
+          }
+        },
+        "parameters": []
+      }
+    },
+    "/auth/reset": {
+      "post": {
+        "summary": "POST /auth/reset",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Respuesta exitosa (algunas creaciones devuelven 201)"
+          },
+          "default": {
+            "description": "Error o estado alternativo; consultar implementación"
+          }
+        },
+        "parameters": []
+      }
+    },
+    "/services/{id}/sessions": {
+      "get": {
+        "summary": "GET /services/{id}/sessions",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Respuesta exitosa (algunas creaciones devuelven 201)"
+          },
+          "default": {
+            "description": "Error o estado alternativo; consultar implementación"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      },
+      "post": {
+        "summary": "POST /services/{id}/sessions",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Respuesta exitosa (algunas creaciones devuelven 201)"
+          },
+          "default": {
+            "description": "Error o estado alternativo; consultar implementación"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/services/book": {
+      "post": {
+        "summary": "POST /services/book",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Respuesta exitosa (algunas creaciones devuelven 201)"
+          },
+          "default": {
+            "description": "Error o estado alternativo; consultar implementación"
+          }
+        },
+        "parameters": []
+      }
+    },
+    "/transactions/{id}/social": {
+      "get": {
+        "summary": "GET /transactions/{id}/social",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Respuesta exitosa (algunas creaciones devuelven 201)"
+          },
+          "default": {
+            "description": "Error o estado alternativo; consultar implementación"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      },
+      "post": {
+        "summary": "POST /transactions/{id}/social",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Respuesta exitosa",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "ok": {
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "ok"
+                  ]
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error o estado alternativo; consultar implementación"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "type": "string",
+                    "enum": [
+                      "message",
+                      "review",
+                      "dispute"
+                    ]
+                  },
+                  "body": {
+                    "type": "string",
+                    "maxLength": 1000
+                  },
+                  "rating": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 5
+                  }
+                },
+                "required": [
+                  "kind",
+                  "body"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/notifications": {
+      "get": {
+        "summary": "GET /notifications",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Respuesta exitosa",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string"
+                      },
+                      "user_id": {
+                        "type": "string"
+                      },
+                      "body": {
+                        "type": "string"
+                      },
+                      "created_at": {
+                        "type": "string"
+                      },
+                      "read_at": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "target_page": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "transaction_id": {
+                        "type": "string",
+                        "nullable": true
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "body",
+                      "created_at"
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error o estado alternativo; consultar implementación"
+          }
+        },
+        "parameters": []
+      }
+    },
+    "/notifications/read": {
+      "post": {
+        "summary": "POST /notifications/read",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Respuesta exitosa",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "ok": {
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "ok"
+                  ]
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error o estado alternativo; consultar implementación"
+          }
+        },
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  }
+                },
+                "required": []
+              }
+            }
+          }
+        }
+      }
+    },
+    "/wallet/mature": {
+      "post": {
+        "summary": "POST /wallet/mature",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Respuesta exitosa (algunas creaciones devuelven 201)"
+          },
+          "default": {
+            "description": "Error o estado alternativo; consultar implementación"
+          }
+        },
+        "parameters": []
+      }
+    },
+    "/wallet/withdraw": {
+      "post": {
+        "summary": "Retiro simulado",
+        "responses": {
+          "200": {
+            "description": "Respuesta exitosa (algunas creaciones devuelven 201)"
+          },
+          "default": {
+            "description": "Error o estado alternativo; consultar implementación"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": []
+      }
+    },
+    "/admin/disputes": {
+      "get": {
+        "summary": "GET /admin/disputes",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Respuesta exitosa (algunas creaciones devuelven 201)"
+          },
+          "default": {
+            "description": "Error o estado alternativo; consultar implementación"
+          }
+        },
+        "parameters": []
+      }
+    },
+    "/admin/disputes/{id}/refund": {
+      "post": {
+        "summary": "POST /admin/disputes/{id}/refund",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Respuesta exitosa (algunas creaciones devuelven 201)"
+          },
+          "default": {
+            "description": "Error o estado alternativo; consultar implementación"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/admin/dashboard": {
+      "get": {
+        "summary": "Administración",
+        "responses": {
+          "200": {
+            "description": "Respuesta exitosa (algunas creaciones devuelven 201)"
+          },
+          "default": {
+            "description": "Error o estado alternativo; consultar implementación"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": []
+      }
+    },
+    "/admin/users/{id}/detail": {
+      "get": {
+        "summary": "GET /admin/users/{id}/detail",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Respuesta exitosa (algunas creaciones devuelven 201)"
+          },
+          "default": {
+            "description": "Error o estado alternativo; consultar implementación"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/wallet/history": {
+      "get": {
+        "summary": "GET /wallet/history",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Respuesta exitosa (algunas creaciones devuelven 201)"
+          },
+          "default": {
+            "description": "Error o estado alternativo; consultar implementación"
+          }
+        },
+        "parameters": []
+      }
+    },
+    "/admin/control": {
+      "get": {
+        "summary": "GET /admin/control",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Respuesta exitosa (algunas creaciones devuelven 201)"
+          },
+          "default": {
+            "description": "Error o estado alternativo; consultar implementación"
+          }
+        },
+        "parameters": []
+      }
+    }
+  }
+}

@@ -1,0 +1,5 @@
+/* Keep only the marketplace header visible during page scrolling. */
+.premiumMarket > .marketHeader { position: sticky; top: 0; z-index: 60; }
+.premiumMarket { overflow: visible; }
+html { scroll-padding-top: 120px; }
+@media (max-width: 760px) { html { scroll-padding-top: 180px; } }

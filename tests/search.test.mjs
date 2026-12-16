@@ -1,0 +1,12 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import ts from 'typescript';
+const code=ts.transpileModule(readFileSync(new URL('../src/frontend/relatedListings.ts',import.meta.url),'utf8'),{compilerOptions:{module:ts.ModuleKind.ESNext,target:ts.ScriptTarget.ES2022}}).outputText;
+const {relatedListings}=await import('data:text/javascript;base64,'+Buffer.from(code).toString('base64'));
+const rows=[{id:'a',title:'Libro de algoritmos',status:'active',type:'sale',price:3500},{id:'b',title:'Laptop',status:'active',type:'sale',price:125000},{id:'c',title:'Laptop',status:'active',type:'rental',price:500},{id:'d',title:'Laptop',status:'sold',type:'sale',price:100}];
+test('título exacto',()=>assert.deepEqual(relatedListings('Libro de algoritmos',rows),['a']));
+test('sinónimo y exclusión de vendidos',()=>assert.deepEqual(relatedListings('portátil',rows),['b','c']));
+test('presupuesto',()=>assert.deepEqual(relatedListings('laptop hasta 100 soles',rows),['c']));
+test('modalidad alquiler',()=>assert.deepEqual(relatedListings('alquilar laptop',rows),['c']));
+test('sin coincidencias',()=>assert.deepEqual(relatedListings('bicicleta',rows),[]));

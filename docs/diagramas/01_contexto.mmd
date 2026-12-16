@@ -1,0 +1,7 @@
+flowchart TD
+ V[Visitante] --> U[UniMarket]
+ E[Estudiante UNSCH] --> U
+ A[Administrador] --> U
+ U -. Adaptador pendiente .-> S[Sistema UNSCH]
+ E --> M[Meet externo]
+ U --> P[Simulador interno de pagos]

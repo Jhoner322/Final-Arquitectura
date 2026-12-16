@@ -1,0 +1,17 @@
+/* 3.8 — isolated visual corrections */
+.app.premiumMarket .marketHero{position:relative;isolation:isolate;display:block;min-height:270px;overflow:hidden;background:linear-gradient(110deg,#14234b,#2147a6);}
+.app.premiumMarket .marketHero>div{position:relative;z-index:2;width:58%;padding:clamp(24px,3vw,42px);}
+.app.premiumMarket .marketHero h1{font-size:clamp(30px,3.5vw,52px);line-height:1.08;overflow-wrap:normal;}
+.app.premiumMarket .marketHero img{position:absolute;inset:0 0 0 auto;width:49%;height:100%;min-height:0;max-height:none;object-fit:cover;object-position:center;opacity:1;mask-image:linear-gradient(to right,transparent 0%,#000 27%);border-radius:0;z-index:1;}
+.app.premiumMarket .marketHero p{color:#e2e8f0;}
+.adm .admSide{background:#111c34;color:#dbeafe;box-sizing:border-box;gap:6px;min-width:0;}
+.adm .admSide>button,.adm .admBrand,.adm .admLabel,.adm .admBottom{flex-shrink:0;}
+.adm .admBottom{margin-top:auto;padding:14px 4px 4px;border-top:1px solid #ffffff24;display:grid;gap:7px;}
+.adm .admBottom button{width:100%;color:#e2e8f0;background:#ffffff0a;border:1px solid #ffffff20;white-space:normal;}
+.adm .admBottom button:hover{background:#294b99;color:white;transform:none;}
+.adm .admBottom p,.adm .admBottom small{color:#cbd5e1;}
+.adm .admTop .themeToggle38,.app.premiumMarket .marketActions .themeToggle38{display:inline-grid;place-items:center;width:44px;height:44px;min-width:44px;padding:0;border-radius:12px;background:var(--surface,#fff);color:var(--ink,#172554);border:1px solid var(--line,#cbd5e1);box-shadow:none;}
+.adm.admDark .admTop .themeToggle38,.app.premiumMarket.dark .marketActions .themeToggle38{background:#25354a!important;color:#fde68a!important;border-color:#475569!important;}
+@media(min-width:901px){.adm .admSide{position:sticky;top:0;height:100vh;height:100dvh;max-height:100dvh;overflow-y:auto;overflow-x:hidden;align-self:start;}}
+@media(max-width:900px){.adm .admSide{height:auto;max-height:none;overflow:visible;}.adm .admBottom{width:100%;}}
+@media(max-width:760px){.app.premiumMarket .marketHero{min-height:0;}.app.premiumMarket .marketHero>div{width:100%;padding:24px;}.app.premiumMarket .marketHero img{display:none;}}

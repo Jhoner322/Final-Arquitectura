@@ -1,0 +1,10 @@
+flowchart TD
+ U[Usuarios] --> C[Cloudflare Edge]
+ C --> W[Worker: ejecución administrada]
+ W --> D[(D1)]
+ subgraph Demo local opcional
+ N[NGINX] --> R1[Replica 1]
+ N --> R2[Replica 2]
+ R1 --> DB[(Persistencia compartida)]
+ R2 --> DB
+ end

@@ -1,0 +1,26 @@
+erDiagram
+ USERS ||--o{ VERIFICATIONS : valida
+ USERS ||--o{ LISTINGS : publica
+ CATEGORIES o|--o{ LISTINGS : clasifica
+ LISTINGS ||--o{ LISTING_IMAGES : contiene
+ LISTINGS ||--o{ OFFERS : recibe
+ USERS ||--o{ OFFERS : envia
+ LISTINGS ||--o{ TRANSACTIONS : origina
+ USERS ||--o{ TRANSACTIONS : compra
+ USERS ||--o{ TRANSACTIONS : vende
+ TRANSACTIONS ||--o| RENTALS : detalla
+ TRANSACTIONS ||--o| BARTERS : detalla
+ LISTINGS ||--o{ BARTERS : ofrece
+ LISTINGS ||--o{ SESSIONS : programa
+ SESSIONS ||--o{ BOOKINGS : recibe
+ TRANSACTIONS ||--o| BOOKINGS : reserva
+ USERS ||--o| WALLETS : posee
+ WALLETS ||--o{ WALLET_MOVEMENTS : registra
+ TRANSACTIONS o|--o{ WALLET_MOVEMENTS : vincula
+ TRANSACTIONS ||--o{ CONFIRMATIONS : verifica
+ TRANSACTIONS o|--o{ MESSAGES : contextualiza
+ TRANSACTIONS ||--o{ REVIEWS : recibe
+ TRANSACTIONS ||--o{ DISPUTES : recibe
+ TRANSACTIONS ||--o{ EVIDENCE : documenta
+ USERS ||--o{ NOTIFICATIONS : recibe
+ USERS ||--o{ AUTH_SESSIONS : autentica

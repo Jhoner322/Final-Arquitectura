@@ -1,0 +1,17 @@
+sequenceDiagram
+ actor C as Comprador
+ actor V as Vendedor
+ participant A as API
+ participant D as D1
+ C->>A: Solicitar compra
+ A->>D: Registrar solicitud y aviso
+ V->>A: Aceptar solicitud
+ A->>D: Estado accepted y aviso al comprador
+ C->>A: Confirmar método de pago simulado
+ A->>D: Retener saldo atómicamente (held)
+ C->>A: Proponer encuentro o enviar mensaje
+ V->>A: Confirmar acuerdo
+ C->>A: Generar código al recibir producto
+ V->>A: Validar código recibido
+ A->>D: Liquidar y registrar comisión (completed)
+ Note over A,D: Retiro elegible tras 24 horas; disputa bloquea liberación

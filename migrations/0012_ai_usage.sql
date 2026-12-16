@@ -1,0 +1,1 @@
+CREATE TABLE ai_usage(day TEXT NOT NULL, actor TEXT NOT NULL, calls INTEGER NOT NULL DEFAULT 0 CHECK(calls>=0), PRIMARY KEY(day,actor));

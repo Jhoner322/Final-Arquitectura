@@ -1,0 +1,20 @@
+classDiagram
+ class User
+ class Listing
+ class Transaction
+ class Rental
+ class Barter
+ class Booking
+ class Wallet
+ class Movement
+ class Confirmation
+ class Dispute
+ User "1" --> "*" Listing
+ Listing "1" --> "*" Transaction
+ Transaction "1" --> "0..1" Rental
+ Transaction "1" --> "0..1" Barter
+ Transaction "1" --> "0..1" Booking
+ User "1" --> "0..1" Wallet
+ Wallet "1" --> "*" Movement
+ Transaction "1" --> "*" Confirmation
+ Transaction "1" --> "*" Dispute

@@ -1,0 +1,9 @@
+# Entrega académica 4.0
+
+Node 22 recomendado. npm install; npm test; npm run build; npm run db:local; npm run worker. En otra terminal ejecutar crear-cuentas.ps1. Cuatro perfiles ficticios, 12 publicaciones previstas, imágenes externas ilustrativas; disponibilidad de URLs no comprobada. No se inventan reseñas. El script evita duplicar títulos existentes, no reemplaza publicaciones previas. En caso de interrupción después de crear un servicio, revisar sus sesiones manualmente.
+
+## Cloudflare
+Usar una base D1 exclusiva para demostración. npx wrangler login; npx wrangler d1 create unimarket-db; copiar database_id en wrangler.jsonc. Para demo académica remota configurar DEMO_MODE=true e INSTITUTION_DOMAIN=demo.invalid. No usar en producción real. Configurar ADMIN_SETUP_KEY mediante npx wrangler secret put ADMIN_SETUP_KEY con valor aleatorio. npm run db:remote; npm run deploy. Antes de sembrar, configurar DEMO_URL con URL HTTPS del Worker, ADMIN_SETUP_KEY, DEMO_PASSWORD y DEMO_ADMIN_PASSWORD con contraseñas distintas y fuertes. npm run demo. El script requiere modo demo sin Turnstile configurado; no desactivar protección de un sitio público existente. Para una demo restringida usar control de acceso o sembrar antes de habilitar Turnstile. Configurar TURNSTILE_SITE_KEY y TURNSTILE_HOSTNAME en vars y TURNSTILE_SECRET_KEY como secreto, volver a desplegar y comprobar login. No compartir clave administrativa. Eliminar secreto de setup tras sembrar. No publicar .dev.vars. El QR personal fue retirado. Verificación institucional y pagos son simulados; producción real no habilitada.
+
+## Pruebas
+npm run test:unit: cinco pruebas de búsqueda; npm run test:sql: 13 migraciones y escenarios comerciales; npm test: ambas. Pruebas API, compilación, despliegue y carga efectiva de datos pendientes de ejecutar. No se certifica producción.
