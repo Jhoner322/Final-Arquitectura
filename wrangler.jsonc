@@ -24,7 +24,9 @@
 	],
 	"vars": {
 		"DEMO_MODE": "true",
-		"INSTITUTION_DOMAIN": "demo.invalid"
+		"INSTITUTION_DOMAIN": "demo.invalid",
+		"TURNSTILE_HOSTNAME": "unimarket.jhoner.shop",
+		"TURNSTILE_SITE_KEY": "0x4AAAAAAGzVsebmIkXReIni"
 	},
 	"ai": {
 		"binding": "AI"
