@@ -1,26 +1,32 @@
 {
-  "name": "unimarket",
-  "main": "src/backend/index.ts",
-  "compatibility_date": "2025-03-01",
-  "assets": {
-    "directory": "./dist",
-    "not_found_handling": "single-page-application",
-    "run_worker_first": [
-      "/api/*"
-    ]
-  },
-  "d1_databases": [
-    {
-      "binding": "DB",
-      "database_name": "unimarket-db",
-      "database_id": "00000000-0000-0000-0000-000000000000"
-    }
-  ],
-  "vars": {
-    "DEMO_MODE": "false",
-    "INSTITUTION_DOMAIN": ""
-  },
-  "ai": {
-    "binding": "AI"
-  }
+	"name": "unimarket",
+	"main": "src/backend/index.ts",
+	"compatibility_date": "2025-03-01",
+	"assets": {
+		"directory": "./dist",
+		"not_found_handling": "single-page-application",
+		"run_worker_first": [
+			"/api/*"
+		]
+	},
+	"d1_databases": [
+		{
+			"binding": "DB",
+			"database_name": "unimarket-db",
+			"database_id": "0cdd0708-b2f1-4406-a114-cfa969c8efe0"
+		},
+		{
+			"binding": "unimarket_db",
+			"database_name": "unimarket-db",
+			"database_id": "0cdd0708-b2f1-4406-a114-cfa969c8efe0",
+			"remote": true
+		}
+	],
+	"vars": {
+		"DEMO_MODE": "false",
+		"INSTITUTION_DOMAIN": ""
+	},
+	"ai": {
+		"binding": "AI"
+	}
 }
