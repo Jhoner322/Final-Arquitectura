@@ -1,4 +1,4 @@
-# UniMarket 2.0 — entrega académica
+# UniMarket 4.0 — entrega académica
 Prototipo acumulativo de comercio universitario UNSCH. Pagos y verificación académica simulados. No apto para dinero real ni datos personales reales.
 
 ## Instalación local (Windows PowerShell)
